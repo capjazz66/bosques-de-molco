@@ -55,12 +55,12 @@ a{color:inherit}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
 .hero{background:var(--green);color:var(--green-ink);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.5rem);padding-bottom:2.25rem}
-.hero .wrap{display:flex;flex-direction:column;gap:.9rem}
-.brand{display:flex;align-items:center;gap:.65rem;opacity:.92}
-.brand svg{width:42px;height:42px;flex:none}
-.brand-text{display:flex;flex-direction:column;line-height:1.05}
-.brand-main{font-size:1.25rem;font-weight:400;letter-spacing:-.01em}
-.brand-sub{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem}
+.seal{display:block;width:min(190px,52vw);height:auto;margin:0 auto .1rem;color:var(--green-ink)}
+.seal-arc{font-size:15px;font-weight:500;letter-spacing:6px}
+.seal-sub{font-size:9px;font-weight:500;letter-spacing:2.3px}
+.hero .tagline{font-family:var(--poem);font-style:italic;font-size:1.3rem;opacity:.95;margin:-.2rem 0 .6rem}
+.hero .rule{width:40px;height:1px;background:currentColor;opacity:.35;margin:0 auto}
 h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .hero p{margin:0;max-width:34ch;font-family:var(--poem);font-style:italic;font-size:1.15rem;opacity:.92}
 .coord{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-variant-numeric:tabular-nums}
@@ -122,7 +122,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:.7em;width:.4rem;hei
 .casa{display:flex;flex-direction:column;gap:1rem}
 .casa .sub{font-family:var(--poem);font-style:italic;color:var(--muted);font-size:1.05rem}
 a.more{align-self:flex-start;font-size:.9rem;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-.hero a.radar{align-self:flex-start;text-decoration:none;font-weight:500;font-size:.92rem;background:var(--green-ink);color:var(--green);border-radius:999px;padding:.55rem 1.05rem;margin-top:.35rem}
+.hero a.radar{align-self:center;text-decoration:none;font-weight:500;font-size:.92rem;background:var(--green-ink);color:var(--green);border-radius:999px;padding:.55rem 1.05rem;margin-top:.35rem}
 footer{padding-block:2.5rem 3rem}
 footer p{font-family:var(--poem);font-style:italic;font-size:1.1rem;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion: no-preference){ .place .go,.feature .chips a{transition:background .15s ease, color .15s ease} }
@@ -132,13 +132,22 @@ footer p{font-family:var(--poem);font-style:italic;font-size:1.1rem;text-align:c
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand">
-      <svg viewBox="0 0 200 200" role="img" aria-label="Bosques de Molco"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="86" stroke-width="8"/><path d="M56 92 A 44 44 0 0 1 144 92" stroke-width="10"/><path d="M100 74 V168" stroke-width="10"/><path d="M100 126 L74 86" stroke-width="10"/><path d="M100 126 L126 86" stroke-width="10"/></g></svg>
-      <span class="brand-text"><span class="brand-main">Bosques</span><span class="brand-sub">de Molco</span></span>
-    </div>
+    <svg class="seal" viewBox="0 0 300 300" role="img" aria-label="Bosques de Molco · Villarrica · Molco Alto · Pucón">
+      <defs><path id="arco-sello" d="M46 150 A 104 104 0 0 1 254 150" fill="none"/></defs>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="150" cy="150" r="86" stroke-width="8"/>
+        <path d="M106 142 A 44 44 0 0 1 194 142" stroke-width="10"/>
+        <path d="M150 124 V218" stroke-width="10"/>
+        <path d="M150 176 L124 136" stroke-width="10"/>
+        <path d="M150 176 L176 136" stroke-width="10"/>
+      </g>
+      <text class="seal-arc" fill="currentColor"><textPath href="#arco-sello" startOffset="50%" text-anchor="middle">BOSQUES DE MOLCO</textPath></text>
+      <text class="seal-sub" x="150" y="268" fill="currentColor" text-anchor="middle">VILLARRICA · MOLCO ALTO · PUCÓN</text>
+    </svg>
+    <p class="tagline">Un lugar para conectar</p>
+    <span class="rule" aria-hidden="true"></span>
     <h1>Bienvenidos al bosque</h1>
     <p>Guía para huéspedes de Lumin y Longón. Todo lo que necesitan para llegar y disfrutar la zona.</p>
-    <div class="coord">Molco Alto · Villarrica – Pucón</div>
     <a class="radar" href="/#activities">Radar de lugares y distancias →</a>
   </div>
 </header>
