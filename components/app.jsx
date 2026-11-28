@@ -19,6 +19,20 @@ function App() {
     localStorage.setItem('bdm-lang', lang);
   }, [lang]);
 
+  // Links a secciones (bosquesdemolco.cl/#activities): la página se arma después de cargar,
+  // así que el navegador no encuentra la sección a tiempo. Bajamos a ella cuando ya existe.
+  useEffectApp(() => {
+    const goToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    const timers = [50, 400, 1200].map(ms => setTimeout(goToHash, ms));
+    window.addEventListener('hashchange', goToHash);
+    return () => { timers.forEach(clearTimeout); window.removeEventListener('hashchange', goToHash); };
+  }, []);
+
   useEffectApp(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.setAttribute('data-season', season);
