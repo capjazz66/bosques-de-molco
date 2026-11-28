@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía del huésped · Bosques de Molco</title>
+<meta name="description" content="Cómo llegar, la casa y los datos de la zona para huéspedes de Lumin y Longón en Bosques de Molco, Molco Alto, entre Villarrica y Pucón.">
+<link rel="canonical" href="https://bosquesdemolco.cl/guia/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#1C3F2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bosques de Molco">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Bienvenidos al bosque · Guía del huésped">
+<meta property="og:description" content="Bosques de Molco · Lumin y Longón. Cómo llegar, la casa y lo mejor de la zona.">
+<meta property="og:url" content="https://bosquesdemolco.cl/guia/">
+<meta property="og:image" content="https://bosquesdemolco.cl/photos/og-guia.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sello de Bosques de Molco sobre el bosque: Bienvenidos al bosque">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+/* Layout: una columna angosta para leer en el teléfono; bandas de color por bloque, sin tarjetas por todos lados */
+:root{
+  --bg:#f3efe4;        /* crema de la marca */
+  --surface:#e9e3d3;
+  --fg:#1f2a23;
+  --muted:#5b665e;
+  --green:#1C3F2E;     /* verde Bosques de Molco */
+  --green-ink:#f3efe4;
+  --line:#d4cdb9;
+  --accent:#8A6F32;    /* madera */
+  --display:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --poem:"Newsreader", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141c17; --surface:#1c2620; --fg:#ece6d6; --muted:#a3ab9f;
+    --green:#24382c; --green-ink:#ece6d6; --line:#2e3b33; --accent:#c9a46a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141c17; --surface:#1c2620; --fg:#ece6d6; --muted:#a3ab9f;
+  --green:#24382c; --green-ink:#ece6d6; --line:#2e3b33; --accent:#c9a46a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:400}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.hero{background:var(--green);color:var(--green-ink);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.5rem);padding-bottom:2.25rem}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem}
+.seal{display:block;width:min(190px,52vw);height:auto;margin:0 auto .1rem;color:var(--green-ink)}
+.seal-arc{font-size:15px;font-weight:500;letter-spacing:6px}
+.seal-sub{font-size:9px;font-weight:500;letter-spacing:2.3px}
+.hero .tagline{font-family:var(--poem);font-style:italic;font-size:1.3rem;opacity:.95;margin:-.2rem 0 .6rem}
+.hero .rule{width:40px;height:1px;background:currentColor;opacity:.35;margin:0 auto}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.hero p{margin:0;max-width:34ch;font-family:var(--poem);font-style:italic;font-size:1.15rem;opacity:.92}
+.coord{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-variant-numeric:tabular-nums}
+
+nav.jump{border-bottom:1px solid var(--line);overflow-x:auto}
+nav.jump .wrap{display:flex;gap:.5rem;padding-block:.75rem;white-space:nowrap}
+nav.jump a{text-decoration:none;font-size:.85rem;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+section{padding-block:2.25rem;border-bottom:1px solid var(--line)}
+section .wrap{display:flex;flex-direction:column;gap:1rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.45rem;margin:0;text-wrap:balance}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
+p{margin:0}
+.muted{color:var(--muted)}
+
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.85rem;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:start}
+ol.steps li::before{counter-increment:s;content:counter(s);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--green);color:var(--fg);display:grid;place-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.note{background:var(--surface);padding:.9rem 1rem;border-radius:10px;font-size:.95rem}
+
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+ul.plain li{padding-left:1.1rem;position:relative}
+ul.plain li::before{content:"";position:absolute;left:0;top:.7em;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent)}
+
+.places{display:flex;flex-direction:column}
+.place{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding-block:.85rem;border-top:1px solid var(--line)}
+.place:last-child{border-bottom:1px solid var(--line)}
+.place h3{margin:0;font-size:1.05rem;font-weight:500}
+.place .dist{grid-column:1;font-size:.82rem;color:var(--accent);font-weight:500;letter-spacing:.01em}
+.place .what{grid-column:1;color:var(--muted);font-size:.92rem;min-width:0}
+.place .go{grid-row:1 / span 3;grid-column:2;text-decoration:none;font-size:.85rem;font-weight:500;color:var(--fg);border:1px solid var(--green);border-radius:999px;padding:.45rem .85rem;white-space:nowrap}
+.place .go:hover{background:var(--green);color:var(--green-ink)}
+.place .nolink{grid-row:1 / span 3;grid-column:2;font-size:.8rem;color:var(--muted)}
+
+.feature{background:var(--green);color:var(--green-ink);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;gap:.8rem}
+.feature h3{margin:0;font-weight:500;font-size:1.2rem}
+.feature .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.feature .chips a{font-size:.82rem;text-decoration:none;border:1px solid color-mix(in srgb, var(--green-ink) 40%, transparent);border-radius:999px;padding:.3rem .7rem}
+.feature .chips a:hover{background:color-mix(in srgb, var(--green-ink) 15%, transparent)}
+.feature .patios .place{border-color:color-mix(in srgb, var(--green-ink) 25%, transparent)}
+.feature .patios .what{color:inherit;opacity:.85}
+.feature .patios .go{color:inherit;border-color:color-mix(in srgb, var(--green-ink) 55%, transparent)}
+.feature .patios .go:hover{background:var(--green-ink);color:var(--green)}
+.feature .main{align-self:flex-start;text-decoration:none;font-weight:500;background:var(--green-ink);color:var(--green);border-radius:999px;padding:.5rem 1rem;font-size:.9rem}
+
+.web{display:flex;flex-direction:column;gap:.9rem;padding:1.25rem;border:1px solid var(--green);border-radius:14px}
+.web a.btn{align-self:flex-start;text-decoration:none;background:var(--green);color:var(--green-ink);border-radius:999px;padding:.6rem 1.1rem;font-weight:500}
+
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}
+.sos a{text-decoration:none;color:inherit;background:var(--surface);border-radius:10px;padding:.7rem .4rem}
+.sos b{display:block;font-size:1.4rem;font-weight:500;font-variant-numeric:tabular-nums}
+.sos span{font-size:.78rem;color:var(--muted)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:var(--surface);padding:.3rem;border-radius:999px}
+.tabs button{font:inherit;font-weight:500;font-size:.95rem;border:0;border-radius:999px;padding:.55rem .5rem;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--green);color:var(--green-ink)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.casa[hidden]{display:none}
+.casa{display:flex;flex-direction:column;gap:1rem}
+.casa .sub{font-family:var(--poem);font-style:italic;color:var(--muted);font-size:1.05rem}
+a.more{align-self:flex-start;font-size:.9rem;font-weight:500;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.hero a.radar{align-self:center;text-decoration:none;font-weight:500;font-size:.92rem;background:var(--green-ink);color:var(--green);border-radius:999px;padding:.55rem 1.05rem;margin-top:.35rem}
+footer{padding-block:2.5rem 3rem}
+footer p{font-family:var(--poem);font-style:italic;font-size:1.1rem;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){ .place .go,.feature .chips a{transition:background .15s ease, color .15s ease} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="seal" viewBox="0 0 300 300" role="img" aria-label="Bosques de Molco · Villarrica · Molco Alto · Pucón">
+      <defs><path id="arco-sello" d="M46 150 A 104 104 0 0 1 254 150" fill="none"/></defs>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="150" cy="150" r="86" stroke-width="8"/>
+        <path d="M106 142 A 44 44 0 0 1 194 142" stroke-width="10"/>
+        <path d="M150 124 V218" stroke-width="10"/>
+        <path d="M150 176 L124 136" stroke-width="10"/>
+        <path d="M150 176 L176 136" stroke-width="10"/>
+      </g>
+      <text class="seal-arc" fill="currentColor"><textPath href="#arco-sello" startOffset="50%" text-anchor="middle">BOSQUES DE MOLCO</textPath></text>
+      <text class="seal-sub" x="150" y="268" fill="currentColor" text-anchor="middle">VILLARRICA · MOLCO ALTO · PUCÓN</text>
+    </svg>
+    <p class="tagline">Un lugar para conectar</p>
+    <span class="rule" aria-hidden="true"></span>
+    <h1>Bienvenidos al bosque</h1>
+    <p>Guía para huéspedes de Lumin y Longón. Todo lo que necesitan para llegar y disfrutar la zona.</p>
+    <a class="radar" href="/#activities">Radar de lugares y distancias →</a>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#llegar">Cómo llegar</a>
+    <a href="#cabana">La casa</a>
+    <a href="#comprar">Comprar</a>
+    <a href="#puente">Puente Molco</a>
+    <a href="#segunda-faja">Segunda Faja</a>
+    <a href="#comer">Comer</a>
+    <a href="#playas">Playas</a>
+    <a href="#pucon">Pucón</a>
+    <a href="#verano">Verano</a>
+    <a href="#urgencias">Urgencias</a>
+    <a href="#zona">La zona</a>
+  </div>
+</nav>
+
+<main>
+  <section id="llegar">
+    <div class="wrap">
+      <div class="eyebrow">Llegada desde las 15:00 · Salida hasta las 12:00</div>
+      <h2>Cómo llegar</h2>
+      <ol class="steps">
+        <li><p>Abre la ubicación que te mandó Chris por WhatsApp en <b>Waze o Google Maps</b>, idealmente desde Villarrica, y <b>no lo apagues</b>: en el camino se pierde la señal y así te lleva hasta la puerta.</p></li>
+        <li><p>Desde el puente de Molco hacia arriba son unos <b>5 minutos en auto</b>. Los últimos tramos son por un camino de ripio, así que con calma.</p></li>
+        <li><p>Al llegar a la parcelación hay un <b>portón con clave</b>. La clave te la manda Chris por WhatsApp.</p></li>
+        <li><p>Chris los recibe, les entrega las llaves y el <b>control remoto</b>, que abre el portón de la cabaña y el del condominio.</p></li>
+      </ol>
+      <p class="note">Avísale a Chris cuando vengan saliendo de Villarrica, así está atento a su llegada.</p>
+      <a class="more" href="/#place">Ver el lugar y las distancias en la web</a>
+    </div>
+  </section>
+
+  <section id="cabana">
+    <div class="wrap">
+      <h2>La casa</h2>
+      <div class="tabs" role="tablist" aria-label="Elige tu cabaña">
+        <button role="tab" id="t-lumin" aria-controls="p-lumin" aria-selected="true">Lumin</button>
+        <button role="tab" id="t-longon" aria-controls="p-longon" aria-selected="false">Longón</button>
+      </div>
+      <div class="casa" id="p-lumin" role="tabpanel" aria-labelledby="t-lumin">
+        <p class="sub">Refugio para dos, sobre pilotes y con ventanal al bosque.</p>
+        <ul class="plain">
+          <li>Calefacción eléctrica y aire acondicionado. Hay electricidad de respaldo.</li>
+          <li>En las noches frías, conviene dejar la estufa prendida para que conserve el calor.</li>
+          <li>Frazadas, sábanas y ropa de cama.</li>
+          <li>Cocina con horno eléctrico, ollas y sartenes. Hay sal, pimienta, té y café en polvo.</li>
+          <li>Baño con toallas de ducha y de manos, shampoo y gel de ducha en sachets, jabón y jabón líquido en el lavamanos.</li>
+          <li>Wifi: la red y la clave te las manda Chris por WhatsApp.</li>
+        </ul>
+        <a class="more" href="/#cabins">Ver Lumin en la web</a>
+      </div>
+      <div class="casa" id="p-longon" role="tabpanel" aria-labelledby="t-longon" hidden>
+        <p class="sub">Casa para seis entre los árboles, pensada para compartir en familia o grupo.</p>
+        <ul class="plain">
+          <li>Dos habitaciones y un baño, para hasta 6 personas.</li>
+          <li>Cocina equipada y cafetera.</li>
+          <li>Wifi Starlink: la red y la clave te las manda Chris por WhatsApp.</li>
+          <li>Estacionamiento.</li>
+        </ul>
+        <a class="more" href="/#cabins">Ver Longón en la web</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <div class="wrap">
+      <h2>Para comprar cerca</h2>
+      <p class="muted">Cerca hay de todo: junto al puente de Molco, a solo 10 min; en la Segunda Faja de Villarrica y en Pucón, a unos 20 min.</p>
+      <div class="places">
+        <div class="place"><h3>La Sureñita de Molco</h3><p class="what">Supermercado · km 12, camino Villarrica – Pucón</p><p class="dist">a solo 10 min en auto · 6,8 km</p><a class="go" href="https://www.google.com/maps?cid=10432276780827132230" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Lelipillán</h3><p class="what">Supermercado · km 11,4, camino Villarrica – Pucón</p><p class="dist">a solo 10 min en auto · 6,8 km</p><a class="go" href="https://www.google.com/maps?cid=824342586687678998" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Farmacia Molco</h3><p class="what">Farmacia · km 10,3, camino Villarrica – Pucón</p><p class="dist">a solo 10 min en auto · 6,8 km</p><a class="go" href="https://www.google.com/maps?cid=14387116661273129007" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Frutería Molco</h3><p class="what">Verdulería de temporada, abre todo el verano · al lado de la Farmacia Molco</p><p class="dist">a solo 10 min en auto · 6,8 km</p><a class="go" href="https://www.google.com/maps?cid=4272461753298716170" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Mercado Local</h3><p class="what">Frutos secos y productos de productores de la zona · Segunda Faja, km 18</p><a class="go" href="https://www.google.com/maps?cid=12892468567476872139" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="segunda-faja">
+    <div class="wrap">
+      <h2>Segunda Faja, en Villarrica</h2>
+      <p class="muted">Para una compra más grande. Es la entrada oriente de Villarrica, a unos 12 km de aquí: supermercados, verdulerías, farmacias y locales chicos.</p>
+      <div class="places">
+        <div class="place"><h3>Supermercado Eltit Segunda Faja</h3><p class="what">Supermercado · José Zapiola 1520</p><p class="dist">a unos 19 min en auto · 13,8 km</p><a class="go" href="https://www.google.com/maps?cid=412453908852834393" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Centro Comercial Villarrica Alto</h3><p class="what">Locales, farmacia y bencinera, con estacionamiento · Av. 2ª Faja al Volcán 1640</p><p class="dist">a unos 19 min en auto · 13,9 km</p><a class="go" href="https://www.google.com/maps?cid=8944415056870700387" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Frutería El Jumbito</h3><p class="what">Verdulería · Lautaro 1860</p><p class="dist">a unos 20 min en auto · 15,7 km</p><a class="go" href="https://www.google.com/maps?cid=11707639064273342474" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Frutería El Chico Veneno</h3><p class="what">Verdulería · Lautaro con Guacolda</p><p class="dist">a unos 20 min en auto · 15,7 km</p><a class="go" href="https://www.google.com/maps?cid=8094005353053350196" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="puente">
+    <div class="wrap">
+      <div class="feature">
+        <div class="eyebrow" style="color:inherit;opacity:.8">A solo 10 minutos</div>
+        <h3>Los patios del puente de Molco</h3>
+        <p>Junto al puente se juntan varios patios con locales de comida y emprendimientos de la zona. Ideales para una tarde o una comida sin manejar lejos.</p>
+        <div class="places patios">
+          <div class="place"><h3>Patio Fortaleza</h3><p class="what">Patio con bar y comida, shows en vivo y actividades en verano. Tiene un rincón de lanas.</p><a class="go" href="https://www.google.com/maps?cid=16776087984528491710" target="_blank" rel="noopener">Ver en Maps</a></div>
+          <div class="place"><h3>Espacio Molco</h3><p class="what">Galería de emprendedores: cafetería, pizza, sushi, completos y más.</p><a class="go" href="https://www.google.com/maps?cid=8998863674018722574" target="_blank" rel="noopener">Ver en Maps</a></div>
+          <div class="place"><h3>Espacio Playa Linda</h3><p class="what">Zona de comida camino a Playa Linda, en la Ruta 199.</p><p class="dist">a solo 10 min en auto · 8,3 km</p><a class="go" href="https://www.google.com/maps?cid=4257668970275957911" target="_blank" rel="noopener">Ver en Maps</a></div>
+        </div>
+        <p style="font-size:.9rem;opacity:.85">Algunos locales del sector:</p>
+        <div class="chips" aria-label="Locales del sector">
+          <a href="https://www.google.com/maps?cid=14329867842730474222" target="_blank" rel="noopener">Panzón pizza &amp; bread</a>
+          <a href="https://www.google.com/maps?cid=9015743221358652064" target="_blank" rel="noopener">The Clab Pizzería &amp; Bar</a>
+          <a href="https://www.google.com/maps?cid=16335455690311409593" target="_blank" rel="noopener">Vesubio Pizza</a>
+          <a href="https://www.google.com/maps?cid=5781382708979905535" target="_blank" rel="noopener">Ruta11 Sushi &amp; Food</a>
+          <a href="https://www.google.com/maps?cid=17310185570040809875" target="_blank" rel="noopener">Pollo al Volcán</a>
+          <a href="https://www.google.com/maps?cid=11267242341083994414" target="_blank" rel="noopener">Empanadas delacris</a>
+          <a href="https://www.google.com/maps?cid=5467359176290378018" target="_blank" rel="noopener">Hollyfood Molco</a>
+          <a href="https://www.google.com/maps?cid=6608380529901685968" target="_blank" rel="noopener">Frutería del Lago</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comer">
+    <div class="wrap">
+      <h2>Para comer</h2>
+      <div class="places">
+        <div class="place"><h3>Huincaterra</h3><p class="what">La recomendación de Chris. Comida fusión alemana y de la zona, por este mismo camino a Huincacara, casi llegando a la entrada del parque nacional.</p><p class="dist">a solo 10 min en auto · 5,9 km</p><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=-39.3916917,-72.0973034" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Café de Molco</h3><p class="what">Cafetería junto al puente de Molco Bajo, camino Villarrica–Pucón km 12. Buena para un café a la pasada.</p><p class="dist">a solo 10 min en auto · 6,8 km</p><a class="go" href="https://www.google.com/maps?cid=8840036698970650184" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="playas">
+    <div class="wrap">
+      <h2>Playas del lago</h2>
+      <p>Las dos tienen estacionamiento al costado de la carretera, así que se llega fácil en auto.</p>
+      <div class="places">
+        <div class="place"><h3>Playa Linda</h3><p class="what">La más cercana, aquí mismo en Molco Bajo, a pasos del puente.</p><p class="dist">a solo 10 min en auto · 7,5 km</p><a class="go" href="https://www.google.com/maps?cid=8695359883515187316" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Playa Los Chilcos</h3><p class="what">Un poco más allá, por el camino a Pucón.</p><p class="dist">a solo 13 min en auto · 9,3 km</p><a class="go" href="https://www.google.com/maps?cid=11458930155386008294" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pucon">
+    <div class="wrap">
+      <h2>Si van a Pucón</h2>
+      <p>Unos 20 minutos en auto. Estos son los lugares que recomienda Chris.</p>
+      <div class="places">
+        <div class="place"><h3>Playa Grande de Pucón</h3><p class="what">La playa del centro, con el volcán de fondo.</p><p class="dist">a unos 23 min en auto · 18,3 km</p><a class="go" href="https://www.google.com/maps?cid=9762410989096305422" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Sanguchería Patacón</h3><p class="what">Sándwiches de lujo, exquisitos. Recomendado por Chris · Gerónimo de Alderete 447</p><p class="dist">a unos 20 min en auto · 17,8 km</p><a class="go" href="https://www.google.com/maps?cid=2366343800490550200" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>El Camino</h3><p class="what">En el centro de Pucón.</p><p class="dist">a unos 20 min en auto · 18,0 km</p><a class="go" href="https://www.google.com/maps?cid=5482622010265403679" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Cassis</h3><p class="what">En el centro de Pucón.</p><p class="dist">a unos 20 min en auto · 17,5 km</p><a class="go" href="https://www.google.com/maps?cid=5898754161528953706" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Mamacocha</h3><p class="what">En el camino al volcán, saliendo de Pucón.</p><p class="dist">a solo 15 min en auto · 13,6 km</p><a class="go" href="https://www.google.com/maps?cid=6130048353063988073" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <div class="places">
+        <div class="place"><h3>Lavandería Molco</h3><p class="what">Lavandería · sector Las Chilcas, Molco</p><a class="go" href="https://www.google.com/maps?cid=960702412084399430" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Vulcanización de Mario</h3><p class="what">En la esquina del camino a Huincacara con la Segunda Faja. No tiene teléfono ni ficha en Maps.</p><span class="nolink">Sin link</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verano">
+    <div class="wrap">
+      <h2>Verano 2027</h2>
+      <div class="places">
+        <div class="place"><h3>Ironman 70.3 Pucón</h3><p class="what">10 de enero · Pucón</p><span class="nolink"></span></div>
+        <div class="place"><h3>Fiesta del Libro de La Araucanía</h3><p class="what">15 al 17 de enero · Pucón · entrada liberada</p><span class="nolink"></span></div>
+      </div>
+      <p class="note">En enero y febrero hay ferias costumbristas en Villarrica (Ruta de las Tradiciones Campesinas), Pucón, Licán Ray y Coñaripe. Las fechas de 2027 todavía no se publican; las vamos sumando aquí.</p>
+    </div>
+  </section>
+
+  <section id="urgencias">
+    <div class="wrap">
+      <h2>Urgencias</h2>
+      <div class="sos" aria-label="Números de emergencia">
+        <a href="tel:131"><b>131</b><span>Ambulancia (SAMU)</span></a>
+        <a href="tel:132"><b>132</b><span>Bomberos</span></a>
+        <a href="tel:133"><b>133</b><span>Carabineros</span></a>
+      </div>
+      <div class="places">
+        <div class="place"><h3>Hospital de Villarrica</h3><p class="what">Urgencia 24 horas · Saturnino Epulef 2105 · <a href="tel:+56452555250">(45) 255 5250</a></p><p class="dist">a unos 20 min en auto · 16,5 km</p><a class="go" href="https://www.google.com/maps?cid=5808919076131373558" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>Hospital San Francisco de Pucón</h3><p class="what">Urgencia 24 horas · Uruguay 325 · <a href="tel:+56452555100">(45) 255 5100</a></p><p class="dist">a unos 20 min en auto · 17,4 km</p><a class="go" href="https://www.google.com/maps?cid=4229960085574326479" target="_blank" rel="noopener">Ver en Maps</a></div>
+        <div class="place"><h3>CESFAM Los Volcanes</h3><p class="what">Consultorio del sector, atención en horario hábil, no es urgencia · Segunda Faja al Volcán 800, Villarrica · <a href="tel:+56951690169">+56 9 5169 0169</a></p><p class="dist">a unos 20 min en auto · 14,9 km</p><a class="go" href="https://www.google.com/maps?cid=8415397467017162083" target="_blank" rel="noopener">Ver en Maps</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zona">
+    <div class="wrap">
+      <div class="web">
+        <div class="eyebrow">Para conocer la zona</div>
+        <h2>Lagos, termas, parques y el volcán</h2>
+        <p>En la web de Bosques de Molco hay un mapa con los lugares para visitar, la distancia y el tiempo de viaje desde aquí, y el clima del momento.</p>
+        <a class="btn" href="/#activities">Ver lugares y distancias</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p>Para lo que necesiten, escríbanle a Chris al mismo WhatsApp por el que les mandó esta guía, a la hora que sea.</p>
+      <p class="muted">Ante una emergencia, llamen primero al 131 y después avísenle a Chris.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:center;margin-bottom:1rem"><a class="more" href="/">bosquesdemolco.cl</a></div><div class="wrap"><p>Que disfruten el bosque.</p></div></footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+  function pick(id){
+    tabs.forEach(function(t){var on=t.id==='t-'+id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    try{localStorage.setItem('casa',id)}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.id.slice(2))})});
+  var h=(location.hash||'').toLowerCase(), saved=null;
+  try{saved=localStorage.getItem('casa')}catch(e){}
+  if(h.indexOf('longon')>-1) pick('longon'); else if(h.indexOf('lumin')>-1) pick('lumin'); else if(saved) pick(saved);
+})();
+</script>
+</body>
+</html>
