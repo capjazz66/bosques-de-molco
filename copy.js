@@ -86,49 +86,8 @@ window.COPY = {
       lead: "A pocos minutos del lago, el volcán, Pucón, Villarrica, parques nacionales, termas y ríos de montaña. Bosques de Molco permite recorrer la zona lacustre durante el día y volver al silencio del bosque al atardecer.",
       note: "Distancias referenciales desde Bosques de Molco. Pueden variar según ruta, clima y temporada.",
       mapLabel: "Mapa de distancias",
-      mapCaption: "Distancias aproximadas desde Bosques de Molco. Los números coinciden con la lista de abajo.",
-      yearRoundLabel: "Todo el año",
-      items: [
-        { name: "Lago Villarrica · Playa Linda", distance: "5–6 km", time: "8–12 min", type: "Playa, caminata, atardecer", icon: "≈", q: "Lago Villarrica, Araucanía, Chile" },
-        { name: "Pucón centro y costanera", distance: "12–13 km", time: "15–20 min", type: "Gastronomía, cafés, comercio", icon: "✦", q: "Pucón, Araucanía, Chile" },
-        { name: "Villarrica centro y costanera", distance: "12–14 km", time: "15–20 min", type: "Costanera, feria, restaurantes", icon: "◆", q: "Villarrica, Araucanía, Chile" },
-        { name: "Volcán Villarrica · Rukapillán", distance: "25–30 km", time: "35–50 min", type: "Miradores, nieve, caminatas", icon: "▲", q: "Volcán Villarrica, Araucanía, Chile" },
-        { name: "P. N. Villarrica", distance: "20–30 km", time: "30–50 min", type: "Senderos, bosque, miradores", icon: "▼", q: "Parque Nacional Villarrica, Chile" },
-        { name: "Ojos del Caburgua", distance: "30–35 km", time: "40–50 min", type: "Cascadas, pasarelas, paseo familiar", icon: "~", q: "Ojos del Caburgua, Pucón, Chile" },
-        { name: "P. N. Huerquehue", distance: "40–45 km", time: "55–70 min", type: "Trekking, lagunas, araucarias", icon: "♣", q: "Parque Nacional Huerquehue, Pucón, Chile" },
-        { name: "Parque Termal Botánico", distance: "28–32 km", time: "35–45 min", type: "Termas entre bosque nativo", icon: "◎", q: "Parque Termal Botánico Pucón Chile" }
-      ],
-      seasons: {
-        ov: {
-          label: "Otoño / Invierno",
-          intro: "Cuando baja la temperatura, la zona cambia de piel: lluvia sobre el bosque, humo de estufas, termas, tinajas, nieve en el volcán y tardes más lentas.",
-          items: [
-            { name: "Nieve en el Volcán Villarrica", distance: "25–30 km", time: "40–50 min", type: "Paseo escénico, nieve, ski", icon: "❄", q: "Centro de Ski Pucón Volcán Villarrica" },
-            { name: "Termas Geométricas", distance: "75–85 km", time: "1h 30–1h 50", type: "Termas entre bosque y pasarelas", icon: "◎", q: "Termas Geométricas, Coñaripe, Chile" },
-            { name: "Termas Huife · Los Pozones", distance: "50–60 km", time: "1h 10m", type: "Baños calientes al aire libre", icon: "≋", q: "Termas Huife Pucón Chile" },
-            { name: "Bosque bajo lluvia en Molco Alto", distance: "En el lugar", time: "—", type: "Fuego, lectura, desconexión", icon: "❦", q: "Molco Alto, Villarrica, Chile" },
-            { name: "Cafés y gastronomía", distance: "12–14 km", time: "Pucón / Villarrica", type: "Días de lluvia, comida local", icon: "✦", q: "Pucón, Araucanía, Chile" },
-            { name: "Miradores del lago y volcán", distance: "10–45 min", time: "Según ruta", type: "Niebla, cielos dramáticos, fotos", icon: "◇", q: "Mirador Lago Villarrica Pucón" },
-            { name: "Caminatas por el bosque en Molco Alto", distance: "Desde el predio", time: "—", type: "Caminos rurales, bosque, ritmo lento", icon: "♞", q: "Molco Alto, Villarrica, Chile" }
-          ]
-        },
-        pv: {
-          label: "Primavera / Verano",
-          intro: "En temporada cálida aparece el lado más activo de la zona: lago, kayak, rafting, trekking, volcán, playas y rutas largas de día completo.",
-          items: [
-            { name: "Kayak, SUP o vela · Lago Villarrica", distance: "5–6 km", time: "8–12 min", type: "Agua, atardecer, paseo familiar", icon: "≈", q: "Playa Linda Lago Villarrica Chile" },
-            { name: "Ascenso guiado al Volcán Villarrica", distance: "25–30 km", time: "35–50 min", type: "Aventura icónica con guía", icon: "▲", q: "Volcán Villarrica, Araucanía, Chile" },
-            { name: "Rafting en Río Trancura", distance: "25–35 km", time: "35–50 min", type: "Aventura, adrenalina, grupos", icon: "∽", q: "Rafting Río Trancura Pucón Chile" },
-            { name: "Lago Caburgua · Playa Blanca", distance: "42–45 km", time: "55–70 min", type: "Playa, baño, picnic", icon: "◗", q: "Playa Blanca Caburgua Pucón Chile" },
-            { name: "Sendero Los Lagos · Huerquehue", distance: "40–45 km", time: "55–70 min", type: "Trekking, lagunas, araucarias", icon: "♣", q: "Parque Nacional Huerquehue, Pucón, Chile" },
-            { name: "Santuario El Cañi", distance: "35–45 km", time: "50–65 min", type: "Trekking exigente, bosque antiguo", icon: "▲", q: "Santuario El Cañi Pucón Chile" },
-            { name: "Bicicleta por rutas rurales de Molco", distance: "Desde el sector", time: "—", type: "Paseo deportivo, caminos tranquilos", icon: "⊚", q: "Molco Alto, Villarrica, Chile" },
-            { name: "Ojos del Caburgua + Lago Caburgua", distance: "30–35 km", time: "40–50 min", type: "Cascadas y playa el mismo día", icon: "~", q: "Ojos del Caburgua, Pucón, Chile" },
-            { name: "Salto El Claro", distance: "25–30 km", time: "35–45 min", type: "Caminata corta, cascada", icon: "⇣", q: "Salto El Claro, Pucón, Chile" },
-            { name: "Caminatas por el bosque en Molco Alto", distance: "Desde el predio", time: "—", type: "Caminos rurales, bosque, ritmo lento", icon: "♞", q: "Molco Alto, Villarrica, Chile" }
-          ]
-        }
-      }
+      mapCaption: "El lago arriba, el volcán abajo y Bosques de Molco al centro. Mientras más lejos del centro, más lejos está. Los números coinciden con la lista de abajo.",
+      yearRoundLabel: "Todo el año"
     },
     reviews: {
       eyebrow: "Desde Airbnb",
@@ -309,49 +268,8 @@ window.COPY = {
       lead: "Minutes from the lake, the volcano, Pucón, Villarrica, national parks, hot springs and mountain rivers. Bosques de Molco lets you explore the lake district by day and return to the silence of the forest at dusk.",
       note: "Reference distances from Bosques de Molco. May vary by route, weather and season.",
       mapLabel: "Distance map",
-      mapCaption: "Approximate distances from Bosques de Molco. Numbers match the list below.",
-      yearRoundLabel: "Year-round",
-      items: [
-        { name: "Lake Villarrica · Playa Linda", distance: "5–6 km", time: "8–12 min", type: "Beach, walks, sunset", icon: "≈", q: "Lago Villarrica, Araucanía, Chile" },
-        { name: "Pucón center & waterfront", distance: "12–13 km", time: "15–20 min", type: "Dining, cafés, local shops", icon: "✦", q: "Pucón, Araucanía, Chile" },
-        { name: "Villarrica center & waterfront", distance: "12–14 km", time: "15–20 min", type: "Waterfront, market, restaurants", icon: "◆", q: "Villarrica, Araucanía, Chile" },
-        { name: "Villarrica Volcano · Rukapillán", distance: "25–30 km", time: "35–50 min", type: "Lookouts, snow, hikes", icon: "▲", q: "Volcán Villarrica, Araucanía, Chile" },
-        { name: "Villarrica National Park", distance: "20–30 km", time: "30–50 min", type: "Trails, forest, lookouts", icon: "▼", q: "Parque Nacional Villarrica, Chile" },
-        { name: "Ojos del Caburgua", distance: "30–35 km", time: "40–50 min", type: "Waterfalls, walkways, family", icon: "~", q: "Ojos del Caburgua, Pucón, Chile" },
-        { name: "Huerquehue National Park", distance: "40–45 km", time: "55–70 min", type: "Trekking, lagoons, araucarias", icon: "♣", q: "Parque Nacional Huerquehue, Pucón, Chile" },
-        { name: "Parque Termal Botánico", distance: "28–32 km", time: "35–45 min", type: "Hot springs among native forest", icon: "◎", q: "Parque Termal Botánico Pucón Chile" }
-      ],
-      seasons: {
-        ov: {
-          label: "Autumn / Winter",
-          intro: "As temperatures drop, the area changes skin: rain over the forest, woodsmoke, hot springs, tubs, snow on the volcano and slower evenings.",
-          items: [
-            { name: "Snow on Villarrica Volcano", distance: "25–30 km", time: "40–50 min", type: "Scenic trip, snow, ski", icon: "❄", q: "Centro de Ski Pucón Volcán Villarrica" },
-            { name: "Geometric Hot Springs", distance: "75–85 km", time: "1h 30–1h 50", type: "Springs among forest walkways", icon: "◎", q: "Termas Geométricas, Coñaripe, Chile" },
-            { name: "Huife · Los Pozones Springs", distance: "50–60 km", time: "1h 10m", type: "Open-air hot baths", icon: "≋", q: "Termas Huife Pucón Chile" },
-            { name: "Rainy forest in Molco Alto", distance: "On site", time: "—", type: "Fire, reading, unplugging", icon: "❦", q: "Molco Alto, Villarrica, Chile" },
-            { name: "Cafés & dining", distance: "12–14 km", time: "Pucón / Villarrica", type: "Rainy days, local food", icon: "✦", q: "Pucón, Araucanía, Chile" },
-            { name: "Lake & volcano lookouts", distance: "10–45 min", time: "By route", type: "Fog, dramatic skies, photos", icon: "◇", q: "Mirador Lago Villarrica Pucón" },
-            { name: "Forest walks in Molco Alto", distance: "From the property", time: "—", type: "Rural roads, forest, slow pace", icon: "♞", q: "Molco Alto, Villarrica, Chile" }
-          ]
-        },
-        pv: {
-          label: "Spring / Summer",
-          intro: "In the warm season the area's active side appears: lake, kayak, rafting, trekking, volcano, beaches and long full-day routes.",
-          items: [
-            { name: "Kayak, SUP or sailing · Lake", distance: "5–6 km", time: "8–12 min", type: "Water, sunset, family outing", icon: "≈", q: "Playa Linda Lago Villarrica Chile" },
-            { name: "Guided Villarrica Volcano ascent", distance: "25–30 km", time: "35–50 min", type: "Iconic guided adventure", icon: "▲", q: "Volcán Villarrica, Araucanía, Chile" },
-            { name: "Rafting on Trancura River", distance: "25–35 km", time: "35–50 min", type: "Adventure, adrenaline, groups", icon: "∽", q: "Rafting Río Trancura Pucón Chile" },
-            { name: "Lake Caburgua · Playa Blanca", distance: "42–45 km", time: "55–70 min", type: "Beach, swim, picnic", icon: "◗", q: "Playa Blanca Caburgua Pucón Chile" },
-            { name: "Los Lagos Trail · Huerquehue", distance: "40–45 km", time: "55–70 min", type: "Trekking, lagoons, araucarias", icon: "♣", q: "Parque Nacional Huerquehue, Pucón, Chile" },
-            { name: "El Cañi Sanctuary", distance: "35–45 km", time: "50–65 min", type: "Hard trek, ancient forest", icon: "▲", q: "Santuario El Cañi Pucón Chile" },
-            { name: "Cycling Molco rural routes", distance: "From the area", time: "—", type: "Sport ride, quiet roads", icon: "⊚", q: "Molco Alto, Villarrica, Chile" },
-            { name: "Ojos del Caburgua + Lake Caburgua", distance: "30–35 km", time: "40–50 min", type: "Waterfalls and beach in one day", icon: "~", q: "Ojos del Caburgua, Pucón, Chile" },
-            { name: "Salto El Claro", distance: "25–30 km", time: "35–45 min", type: "Short walk, waterfall", icon: "⇣", q: "Salto El Claro, Pucón, Chile" },
-            { name: "Forest walks in Molco Alto", distance: "From the property", time: "—", type: "Rural roads, forest, slow pace", icon: "♞", q: "Molco Alto, Villarrica, Chile" }
-          ]
-        }
-      }
+      mapCaption: "The lake above, the volcano below and Bosques de Molco at the center. The farther from the center, the farther away it is. Numbers match the list below.",
+      yearRoundLabel: "Year-round"
     },
     reviews: {
       eyebrow: "From Airbnb",

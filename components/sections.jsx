@@ -1,7 +1,6 @@
 // Activities, Reviews, FAQ, Contact, Footer
 
-// Categorías, colores y símbolos para los 10 atractivos de "Todo el año"
-const ACT_CATS = ['water','town','town','volcano','forest','waterfall','mountain','hotspring'];
+// Colores y símbolos por tipo de actividad (ver actividades.js)
 const CAT_COLOR = {
   water:     'oklch(0.70 0.13 235)',
   town:      'oklch(0.78 0.12 75)',
@@ -12,7 +11,8 @@ const CAT_COLOR = {
   hotspring: 'oklch(0.74 0.13 55)',
   horse:     'oklch(0.66 0.09 60)',
   bike:      'oklch(0.72 0.12 120)',
-  walk:      'oklch(0.70 0.12 140)'
+  walk:      'oklch(0.70 0.12 140)',
+  cave:      'oklch(0.62 0.10 20)'
 };
 
 function AttractionIcon({ cat, size = 26 }) {
@@ -27,63 +27,125 @@ function AttractionIcon({ cat, size = 26 }) {
     case 'hotspring': return <svg {...p}><path d="M12 3c1.5 1.5 1.5 3 0 4.5S10.5 10 12 11.5"/><path d="M8 5.5c1 1 1 2 0 3M16 5.5c1 1 1 2 0 3"/><path d="M3 16c1.5 0 1.5-1.2 3-1.2S8.5 16 10 16s1.5-1.2 3-1.2S15.5 16 17 16s1.5-1.2 3-1.2"/><path d="M3 20c1.5 0 1.5-1.2 3-1.2S8.5 20 10 20s1.5-1.2 3-1.2S15.5 20 17 20s1.5-1.2 3-1.2"/></svg>;
     case 'bike': return <svg {...p}><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l2 8h-6M14 5h2"/></svg>;
     case 'walk': return <svg {...p}><circle cx="13" cy="4" r="1.8"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 1 2 3M11 10l-3 2-1 3"/></svg>;
+    case 'cave': return <svg {...p}><path d="M2 20c1-7 5-13 10-13s9 6 10 13"/><path d="M8 20c.5-3.5 2-6 4-6s3.5 2.5 4 6"/><path d="M2 20h20"/></svg>;
     case 'horse': return <svg {...p}><path d="M4 20c0-5 3-8 7-8 1.5 0 2-1 2-2.5L15 6l4 1-1 3c2 1 2 4 2 6"/><path d="M4 20h4M16 20h4"/><path d="M15 6l1-2"/></svg>;
     default: return <svg {...p}><circle cx="12" cy="12" r="8"/></svg>;
   }
 }
 
-function DistanceMap({ t, selected, setSelected, onGo }) {
+// Zonas del radar (0 = arriba, sentido horario). No es geográfico: es por sensación.
+const ZONA_ANG = { lago: 0, pucon: 70, este: 95, volcan: 180, oeste: 240, villarrica: 290, molco: 200 };
+
+// Lista única de actividades (actividades.js), ya traducida.
+function actividadesFor(es) {
+  return (window.ACTIVIDADES || []).map((a, i) => ({
+    i,
+    name: es ? a.nombre : (a.name || a.nombre),
+    type: es ? a.tipo : (a.type || a.tipo),
+    distance: es ? a.dist : (a.distEn || a.dist),
+    time: es ? a.tiempo : (a.timeEn || a.tiempo),
+    km: a.km, zona: a.zona, ang: a.ang != null ? a.ang : (ZONA_ANG[a.zona] ?? 0),
+    cat: a.cat, season: a.temp || 'year', q: a.q
+  }));
+}
+
+function DistanceMap({ t, selected, setSelected, onGo, onDirections }) {
   const es = t === window.COPY.es;
-  // Puntos del radar: las 21 actividades, mismo orden que la lista.
-  // km = distancia media para ubicar en el radar; ang = rumbo aprox (0=N, horario)
-  const pts = [
-    { name: es?'Lago Villarrica · Playa Linda':'Lake Villarrica · Playa Linda', type: es?'Playa, caminata, atardecer':'Beach, walks, sunset', distance:'5–6 km', time:'8–12 min', km:6,  ang:12,  cat:'water',     season:'year' },
-    { name:'Pucón', type: es?'Gastronomía, cafés, comercio':'Dining, cafés, shops', distance:'12–13 km', time:'15–20 min', km:16, ang:48,  cat:'town',      season:'year' },
-    { name:'Villarrica', type: es?'Costanera, feria, restaurantes':'Waterfront, market, dining', distance:'12–14 km', time:'15–20 min', km:13, ang:305, cat:'town',      season:'year' },
-    { name: es?'Volcán Villarrica':'Villarrica Volcano', type: es?'Miradores, nieve, caminatas':'Lookouts, snow, hikes', distance:'25–30 km', time:'35–50 min', km:27, ang:122, cat:'volcano',   season:'year' },
-    { name:'P. N. Villarrica', type: es?'Senderos, bosque, miradores':'Trails, forest, lookouts', distance:'20–30 km', time:'30–50 min', km:24, ang:142, cat:'forest',    season:'year' },
-    { name:'Ojos del Caburgua', type: es?'Cascadas, pasarelas, familia':'Waterfalls, walkways, family', distance:'30–35 km', time:'40–50 min', km:31, ang:50,  cat:'waterfall', season:'year' },
-    { name:'P. N. Huerquehue', type: es?'Trekking, lagunas, araucarias':'Trekking, lagoons, araucarias', distance:'40–45 km', time:'55–70 min', km:43, ang:41,  cat:'mountain',   season:'year' },
-    { name:'Parque Termal Botánico', type: es?'Termas entre bosque nativo':'Hot springs among native forest', distance:'28–32 km', time:'35–45 min', km:34, ang:81,  cat:'hotspring',  season:'year' },
-    // temporada
-    { name: es?'Termas Geométricas':'Geometric Hot Springs', type: es?'Termas entre bosque y pasarelas':'Springs among forest walkways', distance:'75–85 km', time:'1h 30–1h 50', km:57, ang:150, cat:'hotspring', season:'ov' },
-    { name: es?'Salto El Claro':'Salto El Claro', type: es?'Caminata corta, cascada':'Short walk, waterfall', distance:'25–30 km', time:'35–45 min', km:26, ang:70, cat:'waterfall', season:'pv' },
-    { name: es?'Lago Caburgua · Playa Blanca':'Lake Caburgua · Playa Blanca', type: es?'Playa, baño, picnic':'Beach, swim, picnic', distance:'42–45 km', time:'55–70 min', km:52, ang:31, cat:'water', season:'pv' },
-    { name: es?'Río Trancura · rafting':'Trancura River · rafting', type: es?'Aventura, adrenalina, grupos':'Adventure, adrenaline, groups', distance:'25–35 km', time:'35–50 min', km:38, ang:61, cat:'water', season:'pv' },
-    { name: es?'Santuario El Cañi':'El Cañi Sanctuary', type: es?'Trekking exigente, bosque antiguo':'Hard trek, ancient forest', distance:'35–45 km', time:'50–65 min', km:47, ang:90, cat:'mountain', season:'pv' },
-    { name: es?'Nieve en el Volcán Villarrica':'Snow on Villarrica Volcano', type: es?'Paseo escénico, nieve, ski':'Scenic trip, snow, ski', distance:'25–30 km', time:'40–50 min', km:35, ang:108, cat:'volcano', season:'ov' },
-    { name: es?'Termas Huife · Los Pozones':'Huife · Los Pozones Springs', type: es?'Baños calientes al aire libre':'Open-air hot baths', distance:'50–60 km', time:'1h 10m', km:45, ang:71, cat:'hotspring', season:'ov' },
-    { name: es?'Kayak, SUP o vela · Lago Villarrica':'Kayak, SUP or sailing · Lake', type: es?'Agua, atardecer, paseo familiar':'Water, sunset, family outing', distance:'5–6 km', time:'8–12 min', km:15, ang:345, cat:'water', season:'pv' },
-    { name: es?'Ascenso guiado al Volcán Villarrica':'Guided Villarrica Volcano ascent', type: es?'Aventura icónica con guía':'Iconic guided adventure', distance:'25–30 km', time:'35–50 min', km:41, ang:137, cat:'volcano', season:'pv' },
-    { name: es?'Bicicleta por rutas rurales de Molco':'Cycling Molco rural routes', type: es?'Paseo deportivo, caminos tranquilos':'Sport ride, quiet roads', distance: es?'Desde el sector':'From the area', time:'—', km:2, ang:270, cat:'bike', season:'pv' },
-    { name: es?'Bosque bajo lluvia en Molco Alto':'Rainy forest in Molco Alto', type: es?'Fuego, lectura, desconexión':'Fire, reading, unplugging', distance: es?'En el lugar':'On site', time:'—', km:2, ang:205, cat:'forest', season:'ov' },
-    { name: es?'Miradores del lago y volcán':'Lake & volcano lookouts', type: es?'Niebla, cielos dramáticos, fotos':'Fog, dramatic skies, photos', distance:'10–45 min', time: es?'Según ruta':'By route', km:21, ang:328, cat:'mountain', season:'year' },
-    { name: es?'Caminatas por el bosque en Molco Alto':'Forest walks in Molco Alto', type: es?'Caminos rurales, bosque, ritmo lento':'Rural roads, forest, slow pace', distance: es?'Desde el predio':'From the property', time:'—', km:2, ang:235, cat:'walk', season:'year' }
-  ];
-  const cx = 400, cy = 300;
-  const maxKm = 60, maxR = 265, rMin = 46;
-  // escala raíz: abre el centro, donde se concentran los lugares cercanos
+  const pts = actividadesFor(es);
+  const cx = 400, cy = 400;
+  const maxKm = 85, maxR = 330, rMin = 50;
   const rad2r = (km) => rMin + (maxR - rMin) * Math.sqrt(Math.min(Math.max(km, 0), maxKm) / maxKm);
-  const rings = [5, 15, 30, 60];
-  const [mob, setMob] = useState(() => window.matchMedia('(max-width: 760px)').matches);
+  const rings = [10, 20, 40];
+  const [mob, setMob] = useState(() => window.matchMedia('(max-width: 820px)').matches);
+  const [hover, setHover] = useState(null);
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 760px)');
+    const mq = window.matchMedia('(max-width: 820px)');
     const on = (e) => setMob(e.matches);
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
-  const dotR = mob ? 19 : 15, dotROn = mob ? 22 : 19, numSize = mob ? 15 : 12;
-  const pos = (km, ang) => {
-    const r = rad2r(km);
+  const dotR = mob ? 19 : 14, dotROn = mob ? 23 : 18, numSize = mob ? 15.5 : 11.5;
+  const polar = (r, ang) => {
     const rad = (ang - 90) * Math.PI / 180;
-    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad), r };
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
   };
-  const sel = selected != null ? { ...pts[selected], i: selected } : null;
-  const seasonLabel = (s) => s === 'ov' ? (es?'Otoño / Invierno':'Autumn / Winter') : s === 'pv' ? (es?'Primavera / Verano':'Spring / Summer') : (es?'Todo el año':'Year-round');
 
-  const goToActivity = () => {
-    if (onGo && sel) onGo(sel.i);
-  };
+  // Posiciones: radio = distancia real; ángulo = zona. Se separan solos si se topan.
+  const layout = useMemo(() => {
+    const P = pts.map(p => ({ r: rad2r(p.km), a: p.ang }));
+    const minD = dotR * 2 + 5;
+    for (let it = 0; it < 120; it++) {
+      let moved = false;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const A = polar(P[i].r, P[i].a), B = polar(P[j].r, P[j].a);
+        const d = Math.hypot(A.x - B.x, A.y - B.y);
+        if (d < minD) {
+          moved = true;
+          const push = (minD - d) / 2 + 0.5;
+          // empujar en ángulo (grados equivalentes al arco) y un poco en radio
+          let da = P[i].a - P[j].a; if (da > 180) da -= 360; if (da < -180) da += 360;
+          const s = da >= 0 ? 1 : -1;
+          const rr = Math.max(60, (P[i].r + P[j].r) / 2);
+          const degs = (push * 0.8 / rr) * 180 / Math.PI;
+          P[i].a += s * degs; P[j].a -= s * degs;
+          const sr = P[i].r >= P[j].r ? 1 : -1;
+          P[i].r += sr * push * 0.35; P[j].r -= sr * push * 0.35;
+        }
+      }
+      if (!moved) break;
+    }
+    return P.map(p => ({ ...polar(p.r, p.a), r: p.r, a: p.a }));
+  }, [es, mob]);
+
+  // Lago: casquete arriba, la orilla baja hacia Villarrica (izq.) y Pucón (der.)
+  const lakePath = useMemo(() => {
+    const shore = (a) => 114 + 70 * Math.pow(Math.abs(a) / 80, 2.2);
+    let d = '';
+    for (let a = -80; a <= 80; a += 2) { const p = polar(shore(a), a); d += (d ? ' L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }
+    const outR = maxR - 2;
+    const e = polar(outR, 80), s = polar(outR, -80);
+    d += ` L${e.x.toFixed(1)} ${e.y.toFixed(1)} A${outR} ${outR} 0 0 0 ${s.x.toFixed(1)} ${s.y.toFixed(1)} Z`;
+    return d;
+  }, []);
+
+  const sel = selected != null ? pts[selected] : null;
+  const seasonLabel = (s) => s === 'ov' ? (es?'Otoño / Invierno':'Autumn / Winter') : s === 'pv' ? (es?'Primavera / Verano':'Spring / Summer') : (es?'Todo el año':'Year-round');
+  const volc = polar(rad2r(27), 180);
+  const vb = mob ? "62 62 676 676" : "56 40 688 712";
+  const hv = hover != null && hover !== selected && !mob ? { p: pts[hover], pos: layout[hover] } : null;
+  const selPos = sel ? layout[sel.i] : null;
+  const num = (i) => String(i + 1).padStart(2, '0');
+
+  const Card = ({ floating }) => (
+    <div className={"dmp-card" + (floating ? " dmp-card--float" : "")} key={sel.i}>
+      {floating && <button className="dmp-close" onClick={() => setSelected(null)} aria-label={es ? 'Cerrar' : 'Close'}>×</button>}
+      <div className="dmp-top">
+        <span className="dmp-badge" style={{background: CAT_COLOR[sel.cat]}}>{num(sel.i)}</span>
+        <span className="dmp-ico" style={{color: CAT_COLOR[sel.cat]}}><AttractionIcon cat={sel.cat} size={floating ? 20 : 24}/></span>
+        {floating && <span className="dmp-season mono">{seasonLabel(sel.season)}</span>}
+      </div>
+      {!floating && <span className="dmp-season mono">{seasonLabel(sel.season)}</span>}
+      <h4 className="dmp-name">{sel.name}</h4>
+      <p className="dmp-desc">{sel.type}</p>
+      <div className="dmp-meta">
+        <span className="mono">{sel.distance}</span>
+        <span className="dmp-dot"/>
+        <span className="mono">{sel.time}</span>
+      </div>
+      <div className="dmp-actions">
+        {sel.q && (
+          <button className="dmp-btn" onClick={() => onDirections && onDirections(sel)} style={{background: CAT_COLOR[sel.cat]}}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            {es ? 'Cómo llegar' : 'Directions'}
+          </button>
+        )}
+        <button className="dmp-btn dmp-btn--ghost" onClick={() => onGo && onGo(sel.i)}>
+          {es ? 'Ver en la lista' : 'See in list'}
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" strokeWidth="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="distmap">
@@ -93,95 +155,83 @@ function DistanceMap({ t, selected, setSelected, onGo }) {
       </div>
       <div className="distmap-layout">
         <div className="distmap-canvas">
-          <svg viewBox={mob ? "112 12 576 576" : "96 8 612 584"} className="distmap-svg" role="img" aria-label={t.activities.mapLabel}>
+          <svg viewBox={vb} className="distmap-svg" role="img" aria-label={t.activities.mapLabel} onClick={(e) => { if (e.target === e.currentTarget) setSelected(null); }}>
             <defs>
-              <radialGradient id="dm-terrain" cx="50%" cy="46%" r="55%">
-                <stop offset="0%" stopColor="var(--bg-3)" stopOpacity="0.5"/>
+              <radialGradient id="dm-terrain" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stopColor="var(--bg-3)" stopOpacity="0.55"/>
                 <stop offset="100%" stopColor="var(--bg-2)" stopOpacity="0"/>
               </radialGradient>
+              <linearGradient id="dm-lake" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="oklch(0.70 0.13 235)" stopOpacity="0.30"/>
+                <stop offset="100%" stopColor="oklch(0.70 0.13 235)" stopOpacity="0.12"/>
+              </linearGradient>
+              <linearGradient id="dm-volc-g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="oklch(0.95 0.01 250)" stopOpacity="0.9"/>
+                <stop offset="26%" stopColor="oklch(0.66 0.17 32)" stopOpacity="0.55"/>
+                <stop offset="100%" stopColor="oklch(0.40 0.08 32)" stopOpacity="0.12"/>
+              </linearGradient>
+              <radialGradient id="dm-volc-glow"><stop offset="0%" stopColor="oklch(0.70 0.19 40)" stopOpacity="0.40"/><stop offset="100%" stopColor="oklch(0.70 0.19 40)" stopOpacity="0"/></radialGradient>
+              <clipPath id="dm-clip"><circle cx={cx} cy={cy} r={maxR}/></clipPath>
             </defs>
 
-            {/* base cartográfica esquemática (orientada: norte arriba) */}
             <circle cx={cx} cy={cy} r={maxR} fill="url(#dm-terrain)"/>
-            {/* Lago Villarrica al norte */}
-            <path d="M300 118 Q360 92 432 104 Q512 114 560 96 Q582 58 520 40 Q430 22 338 44 Q286 62 300 118 Z"
-                  fill="oklch(0.70 0.13 235 / 0.13)" stroke="oklch(0.70 0.13 235 / 0.45)" strokeWidth="1.2"/>
-            <text x="356" y="82" className="dm-geo-label" fill="oklch(0.70 0.10 235)">{es ? 'Lago Villarrica' : 'Lake Villarrica'}</text>
-            {/* Volcán al sureste */}
-            {(() => { const v = pos(27, 122); return (
-              <g className="dm-volcano" transform={`translate(${v.x}, ${v.y})`}>
-                <defs>
-                  <linearGradient id="dm-volc-g" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.95 0.01 250)" stopOpacity="0.9"/>
-                    <stop offset="28%" stopColor="oklch(0.66 0.17 32)" stopOpacity="0.55"/>
-                    <stop offset="100%" stopColor="oklch(0.40 0.08 32)" stopOpacity="0.15"/>
-                  </linearGradient>
-                  <radialGradient id="dm-volc-glow"><stop offset="0%" stopColor="oklch(0.70 0.19 40)" stopOpacity="0.45"/><stop offset="100%" stopColor="oklch(0.70 0.19 40)" stopOpacity="0"/></radialGradient>
-                </defs>
-                <circle r="58" cx="0" cy="18" fill="url(#dm-volc-glow)"/>
-                <path d="M-62 46 L-10 -4 L10 -4 L62 46 Z" fill="url(#dm-volc-g)" stroke="oklch(0.72 0.17 35)" strokeWidth="1.8" strokeLinejoin="round"/>
-                <path d="M-22 8 l7 5 l6 -4 l7 5 l6 -4 l7 5" fill="none" stroke="oklch(0.95 0.01 250 / 0.7)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M-4 -26 q-7 -9 0 -18 q7 -9 0 -18" fill="none" stroke="oklch(0.80 0.02 250 / 0.45)" strokeWidth="2" strokeLinecap="round"/>
-                <text x="30" y="64" className="dm-geo-label dm-volcano-label" textAnchor="start">{mob ? (es ? 'Volcán' : 'Volcano') : (es ? 'Volcán Villarrica' : 'Villarrica Volcano')}</text>
-              </g>
-            ); })()}
-            {/* estero hacia el norte / lago */}
-            <path d="M400 300 Q416 210 428 116" fill="none" stroke="oklch(0.70 0.13 235 / 0.25)" strokeWidth="1.2" strokeDasharray="2 4"/>
 
-            {/* ejes radar (cruz N-S / E-O) */}
-            <line x1={cx} y1={cy - maxR} x2={cx} y2={cy + maxR} stroke="var(--line)" strokeWidth="1" opacity="0.5"/>
-            <line x1={cx - maxR} y1={cy} x2={cx + maxR} y2={cy} stroke="var(--line)" strokeWidth="1" opacity="0.5"/>
+            {/* Lago Villarrica: arriba y grande */}
+            <path d={lakePath} fill="url(#dm-lake)" stroke="oklch(0.70 0.13 235 / 0.55)" strokeWidth="1.4" clipPath="url(#dm-clip)"/>
+            {[0,1,2].map(k => (
+              <path key={k} d={`M${cx - 90 + k*40} ${cy - 250 + k*22} q 10 -5 20 0 t 20 0`} fill="none" stroke="oklch(0.70 0.13 235 / 0.35)" strokeWidth="1.2" strokeLinecap="round"/>
+            ))}
+            <text x={cx} y={cy - 282} textAnchor="middle" className="dm-geo-label dm-lake-label">{es ? 'Lago Villarrica' : 'Lake Villarrica'}</text>
+            <text x={polar(272, -52).x} y={polar(272, -52).y} textAnchor="middle" className="dm-town-label">Villarrica</text>
+            <text x={polar(272, 52).x} y={polar(272, 52).y} textAnchor="middle" className="dm-town-label">Pucón</text>
 
-            {/* anillos */}
+            {/* Volcán: abajo, en el eje del lago */}
+            <g className="dm-volcano" transform={`translate(${volc.x}, ${volc.y})`}>
+              <circle r="78" cx="0" cy="10" fill="url(#dm-volc-glow)"/>
+              <path d="M-84 58 L-14 -14 L14 -14 L84 58 Z" fill="url(#dm-volc-g)" stroke="oklch(0.72 0.17 35)" strokeWidth="1.8" strokeLinejoin="round"/>
+              <path d="M-30 4 l9 6 l8 -5 l9 6 l8 -5 l9 6" fill="none" stroke="oklch(0.95 0.01 250 / 0.7)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M-3 -40 q-8 -10 0 -20 q8 -10 0 -20" fill="none" stroke="oklch(0.80 0.02 250 / 0.45)" strokeWidth="2" strokeLinecap="round"/>
+            </g>
+            <text x={cx} y={volc.y + 92} textAnchor="middle" className="dm-geo-label dm-volcano-label">{es ? 'Volcán Villarrica' : 'Villarrica Volcano'}</text>
+
+            {/* rumbos por zona */}
+            <text x={polar(maxR - 34, 126).x} y={polar(maxR - 34, 126).y} textAnchor="middle" className="dm-zone-label">{es ? 'Caburgua · termas ↗' : 'Caburgua · springs ↗'}</text>
+
+            {/* anillos de distancia */}
             {rings.map((km, i) => {
               const rr = rad2r(km);
-              const rad = (18 - 90) * Math.PI / 180;
-              const lx = cx + rr * Math.cos(rad), ly = cy + rr * Math.sin(rad);
-              const outer = i === rings.length - 1;
+                            const lp = polar(rr, 228);
               return (
                 <g key={i}>
                   <circle cx={cx} cy={cy} r={rr} fill="none"
-                          stroke={outer ? "var(--seasonal)" : "var(--ink-3)"}
-                          strokeWidth={outer ? 2 : 1.4}
-                          strokeDasharray={outer ? "none" : "2 7"}
-                          opacity={outer ? 0.7 : 0.55}/>
-                  {km !== 5 && <text x={lx + 5} y={ly - 5} textAnchor="start" className="distmap-ring-label">{km} km</text>}
+                          stroke="var(--ink-3)" strokeWidth="1.2" strokeDasharray="2 7" opacity="0.45"/>
+                  <text x={lp.x - 4} y={lp.y + 4} textAnchor="end" className="distmap-ring-label">{km} km</text>
                 </g>
               );
             })}
-            {/* rosa de los vientos */}
-            <g transform={mob ? "translate(645, 50) scale(0.75)" : "translate(662, 62)"} className="distmap-compass">
-              <circle r="30" className="dm-compass-ring"/>
-              <path d="M0 -26 L6 0 L0 8 L-6 0 Z" className="dm-compass-n"/>
-              <path d="M0 26 L6 0 L0 -8 L-6 0 Z" className="dm-compass-s"/>
-              <path d="M26 0 L0 6 L-8 0 L0 -6 Z" className="dm-compass-e"/>
-              <path d="M-26 0 L0 6 L8 0 L0 -6 Z" className="dm-compass-e"/>
-              <text y="-32" textAnchor="middle" className="dm-compass-lab dm-compass-lab-n">N</text>
-              <text y="44" textAnchor="middle" className="dm-compass-lab">{es ? 'S' : 'S'}</text>
-              <text x="40" y="4" textAnchor="middle" className="dm-compass-lab">E</text>
-              <text x="-40" y="4" textAnchor="middle" className="dm-compass-lab">{es ? 'O' : 'W'}</text>
-            </g>
-            {/* ejes */}
-            {[['N',0],['E',90],['S',180],['O',270]].map(([lab, ang], i) => {
-              const r = maxR;
-              const rad = (ang - 90) * Math.PI / 180;
-              const x = cx + r * Math.cos(rad), y = cy + r * Math.sin(rad);
-              return <text key={i} x={x} y={y + (ang===0?-10:ang===180?18:5)} textAnchor="middle" className="distmap-axis">{lab === 'O' ? (es ? 'O' : 'W') : lab}</text>;
-            })}
+            <circle cx={cx} cy={cy} r={maxR} fill="none" stroke="var(--seasonal)" strokeWidth="2" opacity="0.7"/>
+            <text x={polar(maxR, 228).x - 4} y={polar(maxR, 228).y + 4} textAnchor="end" className="distmap-ring-label">{maxKm} km</text>
+
             {/* puntos */}
             {pts.map((g, i) => {
-              const pt = pos(g.km, g.ang);
+              const pt = layout[i];
               const on = selected === i;
-              const col = CAT_COLOR[g.cat];
+              const col = CAT_COLOR[g.cat] || 'var(--seasonal)';
               const seasonal = g.season !== 'year';
               return (
-                <g key={i} className="distmap-node" onClick={() => setSelected(on ? null : i)} style={{cursor:'pointer'}}>
-                  <line x1={cx} y1={cy} x2={pt.x} y2={pt.y} stroke={on ? col : "var(--line)"} strokeWidth="1" opacity={on ? 0.9 : 0.3}/>
+                <g key={i} className={"distmap-node" + (on ? " on" : "")}
+                   onClick={(e) => { e.stopPropagation(); setSelected(on ? null : i); }}
+                   onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
+                   tabIndex="0" role="button" aria-label={g.name}
+                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(on ? null : i); } }}>
+                  <line x1={cx} y1={cy} x2={pt.x} y2={pt.y} stroke={on ? col : "var(--line)"} strokeWidth="1" opacity={on ? 0.9 : 0.22}/>
+                  <circle cx={pt.x} cy={pt.y} r={dotR + 8} fill="transparent"/>
                   <circle cx={pt.x} cy={pt.y} r={on ? dotROn : dotR} className={"distmap-dot" + (on ? " on" : "")} style={on ? {fill: col, stroke: col} : {stroke: col}} strokeDasharray={seasonal && !on ? '2.5 2.5' : 'none'}/>
-                  <text x={pt.x} y={pt.y + numSize * 0.36} textAnchor="middle" className="distmap-num" fontSize={numSize} style={on ? {fill:'#fff'} : null}>{String(i+1).padStart(2,'0')}</text>
+                  <text x={pt.x} y={pt.y + numSize * 0.36} textAnchor="middle" className="distmap-num" fontSize={numSize} style={on ? {fill:'#fff'} : null}>{num(i)}</text>
                 </g>
               );
             })}
+
             {/* centro */}
             <circle cx={cx} cy={cy} r="34" className="dm-home-halo"/>
             <circle cx={cx} cy={cy} r="25" className="dm-home-disc"/>
@@ -192,43 +242,44 @@ function DistanceMap({ t, selected, setSelected, onGo }) {
               <path d="M100 126 L74 86" strokeWidth="13"/>
               <path d="M100 126 L126 86" strokeWidth="13"/>
             </g>
-            <g>
-              <line x1={cx} y1={cy - 25} x2={cx} y2={cy - 40} stroke="var(--seasonal)" strokeWidth="2" strokeLinecap="round"/>
-              <rect x={cx - 74} y={cy - 64} width="148" height="24" rx="12" className="distmap-center-pill"/>
-              <text x={cx} y={cy - 47.5} textAnchor="middle" className="distmap-center-label" style={{fontSize: 12.5}}>Bosques de Molco</text>
+            <g pointerEvents="none">
+              <rect x={cx - 70} y={cy + 40} width="140" height="22" rx="11" className="distmap-center-pill"/>
+              <text x={cx} y={cy + 55.5} textAnchor="middle" className="distmap-center-label" style={{fontSize: 12}}>Bosques de Molco</text>
             </g>
+
+            {/* etiqueta flotante (pasar el mouse / elegido) */}
+            {[hv, sel ? { p: sel, pos: selPos } : null].filter(Boolean).map(({ p, pos }, k) => {
+              const fs = mob ? 19 : 12.5, h = mob ? 38 : 26;
+              const max = mob ? 26 : 34;
+              const label = p.name.length > max ? p.name.slice(0, max - 2) + '…' : p.name;
+              const w = Math.max(70, label.length * fs * 0.57 + (mob ? 30 : 22));
+              const right = pos.x < cx;
+              let x = right ? pos.x + dotROn + 6 : pos.x - dotROn - 6 - w;
+              x = Math.min(Math.max(x, cx - maxR - 20), cx + maxR + 20 - w);
+              return (
+                <g key={k} pointerEvents="none" className="dm-tip">
+                  <rect x={x} y={pos.y - h / 2} width={w} height={h} rx={h / 2} className="dm-tip-bg"/>
+                  <text x={x + w / 2} y={pos.y + fs * 0.36} textAnchor="middle" className="dm-tip-text" style={{fontSize: fs}}>{label}</text>
+                </g>
+              );
+            })}
           </svg>
+          {mob && sel && <Card floating/>}
+          {mob && !sel && <p className="distmap-hint">{es ? 'Toca un número para ver qué es, a cuánto está y cómo llegar.' : 'Tap a number to see what it is, how far, and how to get there.'}</p>}
         </div>
 
-        <div className="distmap-panel">
-          {sel ? (
-            <div className="dmp-card" key={sel.i}>
-              <div className="dmp-top">
-                <span className="dmp-badge" style={{background: CAT_COLOR[sel.cat]}}>{String(sel.i+1).padStart(2,'0')}</span>
-                <span className="dmp-ico" style={{color: CAT_COLOR[sel.cat]}}><AttractionIcon cat={sel.cat} size={24}/></span>
+        {!mob && (
+          <div className="distmap-panel">
+            {sel ? <Card/> : (
+              <div className="dmp-empty">
+                <div className="dmp-empty-ico">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <p>{es ? 'Pasa el mouse por un número para ver su nombre. Haz clic para ver a cuánto está y cómo llegar.' : 'Hover a number to see its name. Click to see how far it is and how to get there.'}</p>
               </div>
-              <span className="dmp-season mono">{seasonLabel(sel.season)}</span>
-              <h4 className="dmp-name">{sel.name}</h4>
-              <p className="dmp-desc">{sel.type}</p>
-              <div className="dmp-meta">
-                <span className="mono">{sel.distance}</span>
-                <span className="dmp-dot"/>
-                <span className="mono">{sel.time}</span>
-              </div>
-              <button className="dmp-btn" onClick={goToActivity} style={{background: CAT_COLOR[sel.cat]}}>
-                {es ? 'Ver en actividades' : 'See in activities'}
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" strokeWidth="1.6"/></svg>
-              </button>
-            </div>
-          ) : (
-            <div className="dmp-empty">
-              <div className="dmp-empty-ico">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
-              </div>
-              <p>{es ? 'Toca un número en el radar para ver el atractivo, su distancia y saltar a la lista.' : 'Tap a number on the radar to see the spot, its distance and jump to the list.'}</p>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -239,24 +290,9 @@ function Activities({ t }) {
   const [selected, setSelected] = useState(null);
   const [mapPick, setMapPick] = useState(null);
   const [filter, setFilter] = useState('all');
-  const A = t.activities, ov = A.seasons.ov.items, pv = A.seasons.pv.items;
-  // Orden 1–13 coincide con los números del radar
-  const list = [
-    ...A.items.map((a, i) => ({ ...a, cat: ACT_CATS[i], season: 'year' })),
-    { ...ov[1], cat: 'hotspring', season: 'ov' },
-    { ...pv[8], cat: 'waterfall', season: 'pv' },
-    { ...pv[3], cat: 'water', season: 'pv' },
-    { ...pv[2], cat: 'water', season: 'pv' },
-    { ...pv[5], cat: 'mountain', season: 'pv' },
-    { ...ov[0], cat: 'volcano', season: 'ov' },
-    { ...ov[2], cat: 'hotspring', season: 'ov' },
-    { ...pv[0], cat: 'water', season: 'pv' },
-    { ...pv[1], cat: 'volcano', season: 'pv' },
-    { ...pv[6], cat: 'bike', season: 'pv' },
-    { ...ov[3], cat: 'forest', season: 'ov' },
-    { ...ov[5], cat: 'mountain', season: 'year' },
-    { ...ov[6], cat: 'walk', season: 'year' }
-  ].map((a, i) => ({ ...a, i }));
+  const A = t.activities;
+  // Misma lista y mismo orden que el radar (actividades.js)
+  const list = actividadesFor(es);
   const SEASON = {
     ov: { label: es ? 'Otoño / Invierno' : 'Autumn / Winter', col: 'oklch(0.74 0.09 240)' },
     pv: { label: es ? 'Primavera / Verano' : 'Spring / Summer', col: 'oklch(0.80 0.13 80)' }
@@ -302,7 +338,7 @@ function Activities({ t }) {
       <div className="container">
         <SectionHeader eyebrow={A.eyebrow} title={A.title} lead={A.lead}/>
 
-        <DistanceMap t={t} selected={selected} setSelected={setSelected} onGo={goTo}/>
+        <DistanceMap t={t} selected={selected} setSelected={setSelected} onGo={goTo} onDirections={setMapPick}/>
 
         <div className="actlist-head">
           <div className="actlist-filters" role="tablist">
